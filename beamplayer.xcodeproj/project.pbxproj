@@ -6,8 +6,13 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		CC7DC0F72F786B6500C337B3 /* demo_video.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = CC7DC0F62F786B6500C337B3 /* demo_video.mp4 */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		CC7DC0DA2F78679300C337B3 /* beamplayer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = beamplayer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CC7DC0F62F786B6500C337B3 /* demo_video.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = demo_video.mp4; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -45,6 +50,7 @@
 		CC7DC0D12F78679300C337B3 = {
 			isa = PBXGroup;
 			children = (
+				CC7DC0F62F786B6500C337B3 /* demo_video.mp4 */,
 				CC7DC0DC2F78679300C337B3 /* beamplayer */,
 				CC7DC0DB2F78679300C337B3 /* Products */,
 			);
@@ -122,6 +128,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CC7DC0F72F786B6500C337B3 /* demo_video.mp4 in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
