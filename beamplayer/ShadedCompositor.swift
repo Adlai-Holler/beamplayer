@@ -23,7 +23,14 @@ class CRTCompositor : NSObject, AVVideoCompositing {
     private let commandQueue: MTLCommandQueue
     private let textureCache: CVMetalTextureCache
     private let pipelineState: MTLComputePipelineState
+    private var paramsBuffer: MTLBuffer!
 
+    struct CRTParams {
+        var scanlineIntensity: Float = 0.55   // 0.0 – 1.0 (default 0.7)
+        var maskIntensity: Float = 0.60      // 0.0 – 1.0 (default 0.6)
+        var curvature: Float = 0.06          // 0.0 – 0.3 (default 0.15)
+        var vignette: Float = 0.25            // 0.0 – 1.0 (default 0.3)
+    }
 
     // MARK: Init
     override init() {
@@ -37,8 +44,14 @@ class CRTCompositor : NSObject, AVVideoCompositing {
 
         // Load the Metal shader and create pipeline
         let library = metalDevice.makeDefaultLibrary()!  // assumes CRTScanlines.metal is in your target
-        let function = library.makeFunction(name: "crtScanlines")!
+        let function = library.makeFunction(name: "crtNice")!
         self.pipelineState = try! metalDevice.makeComputePipelineState(function: function)
+
+        // Default nice-looking CRT params
+        var defaultParams = CRTParams()
+        self.paramsBuffer = metalDevice.makeBuffer(bytes: &defaultParams,
+                                                   length: MemoryLayout<CRTParams>.stride,
+                                                   options: .storageModeShared)!
 
         super.init()
     }
@@ -84,6 +97,7 @@ class CRTCompositor : NSObject, AVVideoCompositing {
         computeEncoder.setComputePipelineState(pipelineState)
         computeEncoder.setTexture(inMTL, index: 0)
         computeEncoder.setTexture(outMTL, index: 1)
+        computeEncoder.setBuffer(paramsBuffer, offset: 0, index: 0)   // ← new line
 
         // Threadgroup size (tune if you want, but 16×16 is fine for this)
         let threadgroupSize = MTLSize(width: 16, height: 16, depth: 1)
