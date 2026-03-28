@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		CC71745D2F787E9A00C337B3 /* AMSMB2 in Frameworks */ = {isa = PBXBuildFile; productRef = CC71745C2F787E9A00C337B3 /* AMSMB2 */; };
 		CC7DC0F72F786B6500C337B3 /* demo_video.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = CC7DC0F62F786B6500C337B3 /* demo_video.mp4 */; };
 /* End PBXBuildFile section */
 
@@ -41,6 +42,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CC71745D2F787E9A00C337B3 /* AMSMB2 in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -78,12 +80,14 @@
 			buildRules = (
 			);
 			dependencies = (
+				CC7174632F787F2D00C337B3 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				CC7DC0DC2F78679300C337B3 /* beamplayer */,
 			);
 			name = beamplayer;
 			packageProductDependencies = (
+				CC71745C2F787E9A00C337B3 /* AMSMB2 */,
 			);
 			productName = beamplayer;
 			productReference = CC7DC0DA2F78679300C337B3 /* beamplayer.app */;
@@ -113,6 +117,9 @@
 			);
 			mainGroup = CC7DC0D12F78679300C337B3;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				CC71745B2F787E9A00C337B3 /* XCRemoteSwiftPackageReference "AMSMB2" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = CC7DC0DB2F78679300C337B3 /* Products */;
 			projectDirPath = "";
@@ -143,6 +150,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		CC7174632F787F2D00C337B3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = CC7174622F787F2D00C337B3 /* AMSMB2 */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		CC7DC0EE2F78679400C337B3 /* Debug */ = {
@@ -344,6 +358,30 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		CC71745B2F787E9A00C337B3 /* XCRemoteSwiftPackageReference "AMSMB2" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/amosavian/AMSMB2";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.0.3;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		CC71745C2F787E9A00C337B3 /* AMSMB2 */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CC71745B2F787E9A00C337B3 /* XCRemoteSwiftPackageReference "AMSMB2" */;
+			productName = AMSMB2;
+		};
+		CC7174622F787F2D00C337B3 /* AMSMB2 */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CC71745B2F787E9A00C337B3 /* XCRemoteSwiftPackageReference "AMSMB2" */;
+			productName = AMSMB2;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = CC7DC0D22F78679300C337B3 /* Project object */;
 }
